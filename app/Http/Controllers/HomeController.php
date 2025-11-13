@@ -64,6 +64,22 @@ class HomeController extends Controller
 
     public function update_akun(Request $request, $id)
     {
+        $user = User::find($id);
+        
+        if ($request->password == null) {
+            $user['nama']  = $request->nama;
+            $user['email'] = $request->email;
+
+            $user->update();
+        } else {
+            $user['nama']     = $request->nama;
+            $user['email']    = $request->email;
+            $user['password'] = $request->password;
+
+            $user->update();
+        }
+
+        return redirect('/akun');
 
     }
 }
